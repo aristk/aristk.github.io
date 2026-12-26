@@ -1,0 +1,90 @@
+:root {
+	--bg: #fdfcf8;
+	--fg: #1d2327;
+	--muted: #5b6469;
+	--rule: #dcd8cc;
+	--link: #0f5f6b;
+	--contour: #b5651d;
+	--contour-opacity: 0.32;
+	color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #15191b;
+		--fg: #e6e3da;
+		--muted: #a2a9ac;
+		--rule: #343b3e;
+		--link: #7cc6cf;
+		--contour: #c98a4a;
+		--contour-opacity: 0.22;
+	}
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+	margin: 0;
+	color: var(--fg);
+	font: 17px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+/* Orienteering-map style contour lines, generated, behind everything. */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background: var(--contour);
+	opacity: var(--contour-opacity);
+	-webkit-mask: url(contours.svg) center / cover no-repeat;
+	mask: url(contours.svg) center / cover no-repeat;
+	pointer-events: none;
+}
+main {
+	max-width: 44rem;
+	margin: 0 auto;
+	padding: 1.5rem 1.5rem 5rem;
+}
+nav {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 2.5rem;
+	font-size: 0.82rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+nav ul { margin: 0; padding: 0; list-style: none; display: flex; gap: 1.4rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover, nav a[aria-current="page"] { color: var(--fg); }
+nav a[aria-current="page"] { border-bottom: 2px solid var(--contour); }
+h1 {
+	font-size: 2.1rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	margin: 0 0 0.3rem;
+}
+h2 {
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--muted);
+	border-bottom: 1px solid var(--rule);
+	padding-bottom: 0.4rem;
+	margin: 3rem 0 1.2rem;
+}
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.intro { display: flex; gap: 2rem; align-items: flex-start; }
+.intro > div { flex: 1; }
+.portrait { width: 8.5rem; height: 8.5rem; border-radius: 50%; object-fit: cover; flex: none; }
+@media (max-width: 34rem) {
+	.intro { flex-direction: column-reverse; gap: 1.2rem; }
+}
+.lede { color: var(--muted); margin: 0 0 1rem; }
+.links { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+.works { margin: 0; padding: 0; list-style: none; }
+.works > li { margin: 0 0 1.8rem; }
+.title { font-weight: 600; }
+.authors, .venue { color: var(--muted); }
+.summary { margin: 0.3rem 0; }
+.resources { margin: 0.2rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.92rem; }
+.more { margin: -0.4rem 0 0; }
+footer { margin-top: 4rem; color: var(--muted); font-size: 0.85rem; }
