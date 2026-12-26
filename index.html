@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arist Kojevnikov</title>
+<meta name="description" content="Arist Kojevnikov: Boolean circuit complexity, exact gate counts of symmetric functions, and their proofs in Lean 4.">
+<link rel="canonical" href="https://aristk.github.io/">
+<style>
+:root {
+	--bg: #fdfcf8;
+	--fg: #1d2327;
+	--muted: #5b6469;
+	--rule: #dcd8cc;
+	--link: #0f5f6b;
+	color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #15191b;
+		--fg: #e6e3da;
+		--muted: #a2a9ac;
+		--rule: #343b3e;
+		--link: #7cc6cf;
+	}
+}
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--fg);
+	font: 17px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+main {
+	max-width: 44rem;
+	margin: 0 auto;
+	padding: 4rem 1.5rem 5rem;
+}
+h1 {
+	font-size: 2.1rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	margin: 0 0 0.3rem;
+}
+h2 {
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--muted);
+	border-bottom: 1px solid var(--rule);
+	padding-bottom: 0.4rem;
+	margin: 3rem 0 1.2rem;
+}
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.lede { color: var(--muted); margin: 0 0 1rem; }
+.links { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+.works { margin: 0; padding: 0; list-style: none; }
+.works > li { margin: 0 0 1.8rem; }
+.title { font-weight: 600; }
+.authors, .venue { color: var(--muted); }
+.summary { margin: 0.3rem 0; }
+.resources { margin: 0.2rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.92rem; }
+footer { margin-top: 4rem; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+	<header>
+		<h1>Arist Kojevnikov</h1>
+		<p class="lede">Independent researcher. I work on Boolean circuit complexity: exact gate counts of symmetric functions over the full binary basis, gate elimination, and machine-checked proofs in Lean&nbsp;4.</p>
+		<ul class="links">
+			<li><a href="https://orcid.org/0009-0008-3261-939X">ORCID</a></li>
+			<li><a href="https://github.com/aristk">GitHub</a></li>
+		</ul>
+	</header>
+
+	<section>
+		<h2>Preprints</h2>
+		<ul class="works">
+			<li>
+				<div class="title">Knuth's conjecture on the gate complexity of MOD&nbsp;3</div>
+				<div class="authors">Arist Kojevnikov, Nikolai Chukhin, Alexander S. Kulikov, Alexander Golovnev</div>
+				<div class="venue">Preprint, version 0.1.0, 2026</div>
+				<p class="summary">For every <i>n</i>&nbsp;&ge;&nbsp;3, testing whether the Hamming weight of an <i>n</i>-bit word is congruent to <i>r</i> modulo three takes exactly 3<i>n</i>&nbsp;&minus;&nbsp;6 gates if <i>n</i>&nbsp;+&nbsp;<i>r</i>&nbsp;&equiv;&nbsp;0 (mod&nbsp;3) and 3<i>n</i>&nbsp;&minus;&nbsp;5 otherwise. The whole proof is formalized in Lean&nbsp;4.</p>
+				<ul class="resources">
+					<li><a href="https://zenodo.org/records/25577356/files/knuth_all.pdf">PDF</a></li>
+					<li><a href="https://doi.org/10.5281/zenodo.25577356">doi:10.5281/zenodo.25577356</a></li>
+					<li><a href="https://hexagonmath.org/2612.06711v1">hexagon:2612.06711</a></li>
+					<li><a href="https://github.com/aristk/knuth-conjecture">Lean 4 proof</a></li>
+				</ul>
+			</li>
+			<li>
+				<div class="title">The exact circuit size of modulo-four predicates</div>
+				<div class="authors">Arist Kojevnikov</div>
+				<div class="venue">Preprint, version 0.1.0, 2026</div>
+				<p class="summary">For <i>n</i>&nbsp;&ge;&nbsp;5, recognizing inputs of Hamming weight congruent to <i>r</i> modulo four takes exactly &lfloor;5<i>n</i>/2&rfloor;&nbsp;&minus;&nbsp;3 gates, one fewer exactly when <i>n</i>&nbsp;&equiv;&nbsp;2<i>r</i> (mod&nbsp;4). The Lean&nbsp;4 formalization proves optimality for every input length and residue.</p>
+				<ul class="resources">
+					<li><a href="https://zenodo.org/records/25651784/files/mod4b2-0.1.0.pdf">PDF</a></li>
+					<li><a href="https://doi.org/10.5281/zenodo.25651784">doi:10.5281/zenodo.25651784</a></li>
+					<li><a href="https://github.com/aristk/mod4b2">Lean 4 proof</a></li>
+				</ul>
+			</li>
+			<li>
+				<div class="title">Circuit complexity of MOD-functions</div>
+				<div class="authors">Arist Kojevnikov, Alexander S. Kulikov, Grigory Yaroslavtsev</div>
+				<div class="venue">PDMI Preprint 18/2008, St. Petersburg Department of Steklov Institute of Mathematics, 2008</div>
+				<ul class="resources">
+					<li><a href="https://www.pdmi.ras.ru/preprint/2008/08-18.html">PDMI preprint</a></li>
+				</ul>
+			</li>
+		</ul>
+	</section>
+
+	<footer>Last updated 26 December 2026.</footer>
+</main>
+</body>
+</html>
