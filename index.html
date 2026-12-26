@@ -53,6 +53,12 @@ h2 {
 	margin: 3rem 0 1.2rem;
 }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.intro { display: flex; gap: 2rem; align-items: flex-start; }
+.intro > div { flex: 1; }
+.portrait { width: 8.5rem; height: 8.5rem; border-radius: 50%; object-fit: cover; flex: none; }
+@media (max-width: 34rem) {
+	.intro { flex-direction: column-reverse; gap: 1.2rem; }
+}
 .lede { color: var(--muted); margin: 0 0 1rem; }
 .links { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
 .works { margin: 0; padding: 0; list-style: none; }
@@ -66,13 +72,16 @@ footer { margin-top: 4rem; color: var(--muted); font-size: 0.85rem; }
 </head>
 <body>
 <main>
-	<header>
+	<header class="intro">
+		<div>
 		<h1>Arist Kojevnikov</h1>
 		<p class="lede">Independent researcher. I work on Boolean circuit complexity: exact gate counts of symmetric functions over the full binary basis, gate elimination, and machine-checked proofs in Lean&nbsp;4. Earlier work on proof complexity, cryptography and SAT algorithms is listed below; my <a href="https://logic.pdmi.ras.ru/~arist/">old homepage</a> at the Steklov Institute in St.&nbsp;Petersburg is still online.</p>
 		<ul class="links">
 			<li><a href="https://orcid.org/0009-0008-3261-939X">ORCID</a></li>
 			<li><a href="https://github.com/aristk">GitHub</a></li>
 		</ul>
+		</div>
+		<img class="portrait" src="portrait.jpg" width="480" height="480" alt="Portrait of Arist Kojevnikov">
 	</header>
 
 	<section>
